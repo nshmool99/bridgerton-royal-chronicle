@@ -834,6 +834,86 @@
       .char-grid { grid-template-columns: 1fr 1fr; gap: 1rem; }
     }
 
+    /* ─── NAVIGATION ────────────────────────────────────── */
+
+    .site-nav {
+      position: fixed;
+      top: 0;
+      left: 0;
+      right: 0;
+      z-index: 100;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 0 3rem;
+      height: 60px;
+      background: rgba(6, 4, 15, 0);
+      border-bottom: 1px solid transparent;
+      transition: background 0.5s ease, border-color 0.5s ease;
+    }
+
+    .site-nav.scrolled {
+      background: rgba(6, 4, 15, 0.92);
+      border-bottom-color: var(--border);
+      backdrop-filter: blur(16px);
+      -webkit-backdrop-filter: blur(16px);
+    }
+
+    .nav-brand {
+      display: flex;
+      align-items: center;
+      gap: 0.75rem;
+      text-decoration: none;
+      font-family: var(--font-display);
+      font-size: 1.1rem;
+      letter-spacing: 0.25em;
+      text-transform: uppercase;
+      color: var(--gold);
+      transition: opacity 0.2s;
+    }
+    .nav-brand:hover { opacity: 0.75; }
+
+    .nav-links {
+      list-style: none;
+      display: flex;
+      gap: 2.5rem;
+    }
+
+    .nav-links a {
+      font-family: var(--font-display);
+      font-size: 0.78rem;
+      letter-spacing: 0.28em;
+      text-transform: uppercase;
+      color: var(--cream-dim);
+      text-decoration: none;
+      transition: color 0.25s;
+      position: relative;
+    }
+
+    .nav-links a::after {
+      content: '';
+      position: absolute;
+      bottom: -3px;
+      left: 0;
+      right: 0;
+      height: 1px;
+      background: var(--gold);
+      transform: scaleX(0);
+      transform-origin: left;
+      transition: transform 0.25s cubic-bezier(0.16, 1, 0.3, 1);
+    }
+
+    .nav-links a:hover {
+      color: var(--gold);
+    }
+
+    .nav-links a:hover::after { transform: scaleX(1); }
+
+    @media (max-width: 600px) {
+      .site-nav { padding: 0 1.5rem; }
+      .nav-links { gap: 1.5rem; }
+    }
+
     /* Utility */
     .text-gold { color: var(--gold); }
     .mt-sm { margin-top: 1rem; }
@@ -849,6 +929,25 @@
 </head>
 
 <body>
+
+  <!-- ═══ NAV ═════════════════════════════════════════ -->
+  <nav class="site-nav" id="site-nav" aria-label="Main navigation">
+    <a href="#top" class="nav-brand">
+      <svg width="22" height="22" viewBox="0 0 140 95" fill="none" aria-hidden="true">
+        <path d="M12 82 L12 38 L38 65 L70 12 L102 65 L128 38 L128 82 Z"
+              fill="rgba(201,168,76,0.15)" stroke="#c9a84c" stroke-width="2" stroke-linejoin="round"/>
+        <circle cx="70" cy="12" r="5.5" fill="none" stroke="#c9a84c" stroke-width="2"/>
+        <circle cx="70" cy="12" r="2.5" fill="#c9a84c"/>
+        <line x1="8" y1="82" x2="132" y2="82" stroke="#c9a84c" stroke-width="2.5"/>
+      </svg>
+      <span>Bridgerton</span>
+    </a>
+    <ul class="nav-links">
+      <li><a href="#seasons">Seasons</a></li>
+      <li><a href="#characters">Characters</a></li>
+      <li><a href="#about">The Ton</a></li>
+    </ul>
+  </nav>
 
   <!-- ═══ HERO ═══════════════════════════════════════ -->
   <section class="hero" id="top">
@@ -1201,7 +1300,7 @@
       lead: null,
       family: 'featherington',
       desc: 'The scheming, fashion-obsessed Featherington matriarch who forever plots her family\'s climb up the treacherous ladder of society.',
-      img: null
+      img: 'https://media.themoviedb.org/t/p/w500/eE8dtdlAwnMeramd1pA6eOQzhky.jpg'
     },
     {
       name: 'Lady Whistledown',
@@ -1221,7 +1320,7 @@
       lead: null,
       family: 'sharma',
       desc: "The perfectly poised 'diamond' of the Second Season — beautiful, accomplished, and destined for a match that was never quite meant to be.",
-      img: null
+      img: 'https://media.themoviedb.org/t/p/w500/xLFgJmfXjd2Nnbjx3ZtavReGwjK.jpg'
     },
     {
       name: 'Gregory Bridgerton',
@@ -1231,7 +1330,7 @@
       lead: null,
       family: 'bridgerton',
       desc: 'The spirited seventh Bridgerton child — still finding his way in the world, but never short on mischief or heart.',
-      img: null
+      img: 'https://media.themoviedb.org/t/p/w500/fdIByL5EeTImhVHtSPaEMBErF2C.jpg'
     },
     {
       name: 'Hyacinth Bridgerton',
@@ -1241,7 +1340,7 @@
       lead: null,
       family: 'bridgerton',
       desc: "The youngest and most spirited Bridgerton sibling — precocious, sharp-witted, and utterly impossible to ignore.",
-      img: null
+      img: 'https://media.themoviedb.org/t/p/w500/2PQxOhgqnS4S4JNiAmQtquqgDjF.jpg'
     },
   ];
 
@@ -1400,6 +1499,14 @@
       if (target) { e.preventDefault(); target.scrollIntoView({ behavior: 'smooth' }); }
     });
   });
+
+  /* ── NAV SCROLL BEHAVIOUR ───────────────────────────── */
+  const nav = document.getElementById('site-nav');
+  const onScroll = () => {
+    nav.classList.toggle('scrolled', window.scrollY > 60);
+  };
+  window.addEventListener('scroll', onScroll, { passive: true });
+  onScroll();
   </script>
 
 </body>
